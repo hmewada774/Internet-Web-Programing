@@ -1,0 +1,39 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $feedback = $_POST['feedback'];
+    $rating = $_POST['rating'];
+
+    function validate($data) {
+        return !empty($data);
+    }
+
+    if (validate($name) && validate($email) && validate($feedback)) {
+        $entry = "$name | $email | $feedback | Rating: $rating\n";
+        file_put_contents("feedback.txt", $entry, FILE_APPEND);
+        echo "Feedback submitted successfully!";
+    } else {
+        echo "All fields are required!";
+    }
+}
+?>
+
+<form method="post">
+    Name: <input type="text" name="name"><br>
+    Email: <input type="email" name="email"><br>
+    Feedback: <textarea name="feedback"></textarea><br>
+    Rating:
+    <select name="rating">
+        <option>1</option><option>2</option><option>3</option>
+        <option>4</option><option>5</option>
+    </select><br>
+    <input type="submit" value="Submit">
+</form>
+
+<h3>All Feedback:</h3>
+<?php
+if (file_exists("feedback.txt")) {
+    echo nl2br(file_get_contents("feedback.txt"));
+}
+?>

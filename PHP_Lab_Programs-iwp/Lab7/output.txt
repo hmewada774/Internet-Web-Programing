@@ -1,0 +1,23 @@
+========================================
+   Lab 7: Session-Based Login System
+========================================
+
+--- Attempt: user='admin' pass='admin123' ---
+LOGIN SUCCESS
+Welcome, admin! Role: Admin | Login at: 12:47:13
+LOGGED OUT: Session destroyed.
+
+--- Attempt: user='ravi' pass='wrongpass' ---
+LOGIN FAILED: Invalid credentials
+ACCESS DENIED: Please log in first.
+
+--- Attempt: user='priya' pass='priya456' ---
+LOGIN SUCCESS
+Welcome, priya! Role: Teacher | Login at: 12:47:13
+LOGGED OUT: Session destroyed.
+
+--- Attempt: user='ghost' pass='nopass' ---
+LOGIN FAILED: Invalid credentials
+ACCESS DENIED: Please log in first.
+
+========================================

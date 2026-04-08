@@ -1,0 +1,26 @@
+========================================
+   Lab 8: Cookies Implementation
+========================================
+
+--- Setting Cookies ---
+  Cookie SET   => username = "Ravi Kumar" | Expires: 15-04-2026 12:47:13
+  Cookie SET   => theme = "dark" | Expires: 08-05-2026 12:47:13
+  Cookie SET   => language = "English" | Expires: 08-05-2026 12:47:13
+  Cookie SET   => last_visit = "08-04-2026" | Expires: 09-04-2026 12:47:13
+
+--- Retrieving Cookies ---
+  username => "Ravi Kumar"
+  theme => "dark"
+  language => "English"
+  last_visit => "08-04-2026"
+  nonexistent => (not found / expired)
+
+--- Deleting Cookies ---
+  Cookie DELETE => "theme" removed.
+  Cookie DELETE => "username" removed.
+
+--- Remaining Cookies ---
+  language => "English" (expires 08-05-2026 12:47:13)
+  last_visit => "08-04-2026" (expires 09-04-2026 12:47:13)
+
+========================================

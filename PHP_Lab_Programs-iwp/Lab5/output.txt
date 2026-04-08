@@ -1,0 +1,23 @@
+========================================
+   Lab 5: Date and Time Application
+========================================
+
+--- Current Date & Time ---
+  Date & Time : 08-04-2026 12:47:12
+  Day         : Wednesday
+  Month       : April (04)
+  Year        : 2026
+  Time (12hr) : 12:47:12 PM
+  Timestamp   : 1775652432
+
+--- Age Calculator ---
+  DOB: 2000-06-15 => Age: 25 years, 9 months, 23 days
+  DOB: 1995-12-01 => Age: 30 years, 4 months, 7 days
+  DOB: 2003-03-22 => Age: 23 years, 0 months, 17 days
+
+--- Separate Day, Month, Year ---
+  2024-08-15 => Day: 15, Month: August, Year: 2024
+  1947-08-15 => Day: 15, Month: August, Year: 1947
+  2026-01-26 => Day: 26, Month: January, Year: 2026
+
+========================================

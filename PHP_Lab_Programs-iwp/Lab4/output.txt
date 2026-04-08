@@ -1,0 +1,26 @@
+========================================
+   Lab 4: File Handling System
+========================================
+
+--- Step 1: Create & Write to file ---
+File created and data written.
+
+--- Step 2: Read file contents ---
+Student 1: Alice | Grade: A | Marks: 95
+Student 2: Bob   | Grade: B | Marks: 78
+Student 3: Carol | Grade: A | Marks: 91
+
+--- Step 3: Append new data ---
+New data appended.
+
+--- Step 4: File contents after append ---
+  Line 1: Student 1: Alice | Grade: A | Marks: 95
+  Line 2: Student 2: Bob   | Grade: B | Marks: 78
+  Line 3: Student 3: Carol | Grade: A | Marks: 91
+  Line 4: Student 4: David | Grade: C | Marks: 65
+  Line 5: Student 5: Eva   | Grade: A | Marks: 98
+
+Total lines: 5
+File size : 200 bytes
+
+========================================

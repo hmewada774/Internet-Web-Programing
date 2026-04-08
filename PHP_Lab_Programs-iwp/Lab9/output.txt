@@ -1,0 +1,42 @@
+========================================
+   Lab 9: PHP with XML Processing
+========================================
+
+--- Step 1: Create students.xml ---
+students.xml created with 3 records.
+
+--- Step 2: Raw XML Content ---
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+  <student id="101">
+    <name>Alice Sharma</name>
+    <email>alice@example.com</email>
+    <dept>Computer Science</dept>
+    <grade>A</grade>
+  </student>
+  <student id="102">
+    <name>Bob Verma</name>
+    <email>bob@example.com</email>
+    <dept>Mathematics</dept>
+    <grade>B</grade>
+  </student>
+  <student id="103">
+    <name>Carol Singh</name>
+    <email>carol@example.com</email>
+    <dept>Physics</dept>
+    <grade>A</grade>
+  </student>
+</students>
+
+--- Step 3: Add student dynamically ---
+Student David Patel added.
+
+--- Step 4: Parse and Display using SimpleXML ---
+ID   Name            Email                     Department         Grade
+------------------------------------------------------------------------
+101  Alice Sharma    alice@example.com         Computer Science   A    
+102  Bob Verma       bob@example.com           Mathematics        B    
+103  Carol Singh     carol@example.com         Physics            A    
+104  David Patel     david@example.com         Chemistry          C    
+
+========================================

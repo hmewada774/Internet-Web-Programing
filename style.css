@@ -1,0 +1,38 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #74ebd5, #acb6e5);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    background: white;
+    padding: 25px;
+    width: 350px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.search input {
+    width: 70%;
+    padding: 8px;
+}
+
+.search button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+#weather {
+    margin-top: 15px;
+}
+
+.forecast-item {
+    background: #f1f1f1;
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 5px;
+}

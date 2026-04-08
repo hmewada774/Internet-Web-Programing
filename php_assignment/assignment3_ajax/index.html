@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Search — AJAX</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .wrapper { max-width: 800px; margin: 0 auto; }
+
+        h1 {
+            font-size: 24px;
+            color: #1a3a5c;
+            margin-bottom: 4px;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── Search Box ── */
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+            margin-bottom: 1rem;
+            transition: border-color .2s;
+        }
+        .search-box:focus-within { border-color: #2563eb; }
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #111827;
+            background: transparent;
+        }
+        .spinner {
+            display: none;
+            width: 20px; height: 20px;
+            border: 2px solid #e5e7eb;
+            border-top-color: #2563eb;
+            border-radius: 50%;
+            animation: spin .6s linear infinite;
+            flex-shrink: 0;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Category Filters ── */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+        .filter-btn {
+            padding: 6px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #fff;
+            color: #374151;
+            transition: all .15s;
+        }
+        .filter-btn:hover { border-color: #2563eb; color: #2563eb; }
+        .filter-btn.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+
+        /* ── Result Info Bar ── */
+        #result-info {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 1rem;
+            min-height: 20px;
+        }
+        #result-info span { color: #2563eb; font-weight: 600; }
+
+        /* ── Product Grid ── */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
+        }
+        .product-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            transition: box-shadow .2s, border-color .2s;
+        }
+        .product-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,.1);
+            border-color: #bfdbfe;
+        }
+        .product-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: #111827;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+        .product-cat {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 10px;
+        }
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        .product-price .currency {
+            font-size: 12px;
+            font-weight: 600;
+            vertical-align: super;
+        }
+
+        /* ── Empty/Error States ── */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #9ca3af;
+            background: #fff;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+        .empty-state p { font-size: 15px; }
+
+        /* ── Performance Panel ── */
+        .perf-panel {
+            margin-top: 2rem;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+        }
+        .perf-panel h3 { font-size: 14px; color: #1d4ed8; margin-bottom: 8px; }
+        .perf-panel table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .perf-panel th, .perf-panel td { padding: 6px 10px; text-align: left; }
+        .perf-panel th { color: #1d4ed8; font-weight: 700; }
+        .perf-panel td { color: #374151; border-top: 1px solid #dbeafe; }
+        .perf-panel tr:first-child td { border-top: none; }
+
+        @media (max-width: 500px) {
+            .product-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+
+    <h1>Product Search</h1>
+    <p class="subtitle">Live search powered by AJAX &mdash; results update as you type, no page reload.</p>
+
+    <!-- Search Input -->
+    <div class="search-box">
+        <svg width="18" height="18" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchInput"
+               placeholder="Search product name..."
+               autocomplete="off">
+        <div class="spinner" id="spinner"></div>
+    </div>
+
+    <!-- Category Filter Buttons -->
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="setCategory('', this)">All</button>
+        <button class="filter-btn" onclick="setCategory('Electronics', this)">Electronics</button>
+        <button class="filter-btn" onclick="setCategory('Clothing', this)">Clothing</button>
+        <button class="filter-btn" onclick="setCategory('Books', this)">Books</button>
+        <button class="filter-btn" onclick="setCategory('Accessories', this)">Accessories</button>
+    </div>
+
+    <!-- Result count + timing -->
+    <div id="result-info"></div>
+
+    <!-- Results Grid -->
+    <div class="product-grid" id="results"></div>
+
+    <!-- Performance Comparison Table -->
+    <div class="perf-panel">
+        <h3>AJAX vs Traditional Form Submission &mdash; Performance Comparison</h3>
+        <table>
+            <tr>
+                <th>Metric</th>
+                <th>Traditional Form (POST)</th>
+                <th>AJAX (fetch + JSON)</th>
+            </tr>
+            <tr>
+                <td>Response size</td>
+                <td>~15 KB (full HTML page)</td>
+                <td>~0.5 KB (JSON only)</td>
+            </tr>
+            <tr>
+                <td>Page repaint</td>
+                <td>Full page reload + repaint</td>
+                <td>Surgical DOM update, no flicker</td>
+            </tr>
+            <tr>
+                <td>Requests per 10 keystrokes</td>
+                <td>10 full page loads</td>
+                <td>3&ndash;4 (debounced at 300 ms)</td>
+            </tr>
+            <tr>
+                <td>Perceived latency</td>
+                <td>300&ndash;800 ms</td>
+                <td>20&ndash;150 ms</td>
+            </tr>
+            <tr>
+                <td>Server CPU</td>
+                <td>High (render full HTML)</td>
+                <td>Low (encode JSON only)</td>
+            </tr>
+        </table>
+    </div>
+
+</div><!-- /.wrapper -->
+
+<script>
+// ── State ───────────────────────────────────────────────────────────────────
+let debounceTimer  = null;
+let activeCategory = '';
+
+// ── DOM refs ─────────────────────────────────────────────────────────────────
+const searchInput = document.getElementById('searchInput');
+const resultsEl   = document.getElementById('results');
+const infoEl      = document.getElementById('result-info');
+const spinner     = document.getElementById('spinner');
+
+// ── Initial load ─────────────────────────────────────────────────────────────
+fetchProducts('', '');
+
+// ── Event: typing ────────────────────────────────────────────────────────────
+searchInput.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    // Debounce: only fire 300 ms after user stops typing
+    debounceTimer = setTimeout(() => {
+        fetchProducts(searchInput.value.trim(), activeCategory);
+    }, 300);
+});
+
+// ── Category filter ───────────────────────────────────────────────────────────
+function setCategory(cat, btn) {
+    activeCategory = cat;
+    document.querySelectorAll('.filter-btn')
+            .forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    fetchProducts(searchInput.value.trim(), cat);
+}
+
+// ── Core AJAX function ────────────────────────────────────────────────────────
+async function fetchProducts(query, category) {
+    spinner.style.display = 'block';
+    infoEl.innerHTML = 'Searching...';
+
+    const t0  = performance.now();
+    const url = `search.php?q=${encodeURIComponent(query)}&cat=${encodeURIComponent(category)}`;
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const products = await response.json();
+        const ms       = (performance.now() - t0).toFixed(0);
+
+        renderResults(products, ms);
+    } catch (err) {
+        resultsEl.innerHTML = `
+            <div class="empty-state">
+                <p>&#10007; Error: ${escHtml(err.message)}</p>
+                <p style="font-size:13px;margin-top:.5rem;">
+                    Make sure search.php is on the same server.
+                </p>
+            </div>`;
+        infoEl.innerHTML = '';
+    } finally {
+        spinner.style.display = 'none';
+    }
+}
+
+// ── Render product cards ──────────────────────────────────────────────────────
+function renderResults(products, ms) {
+    const count = products.length;
+    infoEl.innerHTML = `<span>${count}</span> product${count !== 1 ? 's' : ''} found`
+                     + ` &mdash; response in <span>${ms} ms</span>`;
+
+    if (count === 0) {
+        resultsEl.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+                <p>No products match your search.</p>
+            </div>`;
+        return;
+    }
+
+    resultsEl.innerHTML = products.map(p => `
+        <div class="product-card">
+            <div class="product-name">${escHtml(p.name)}</div>
+            <div class="product-cat">${escHtml(p.category)}</div>
+            <div class="product-price">
+                <span class="currency">&#8377;</span>${parseFloat(p.price).toLocaleString('en-IN', {minimumFractionDigits: 2})}
+            </div>
+        </div>
+    `).join('');
+}
+
+// ── XSS-safe escape ───────────────────────────────────────────────────────────
+function escHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = String(str);
+    return div.innerHTML;
+}
+</script>
+</body>
+</html>

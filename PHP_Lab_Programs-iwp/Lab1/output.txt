@@ -1,0 +1,34 @@
+========================================
+   Lab 1: PHP Array Operations
+========================================
+
+--- Indexed Array ---
+Original: Apple Banana Cherry Date Elderberry 
+After Insert (Fig): Apple Banana Cherry Date Elderberry Fig 
+After Delete (Banana): Apple Cherry Date Elderberry Fig 
+After Sort: Apple Cherry Date Elderberry Fig 
+
+--- Associative Array ---
+Student Details:
+  name => Ravi Kumar
+  age => 20
+  grade => A
+  city => Bhilai
+After Insert (email): 
+  name => Ravi Kumar
+  age => 20
+  grade => A
+  city => Bhilai
+  email => ravi@example.com
+After Delete (city): 
+  name => Ravi Kumar
+  age => 20
+  grade => A
+  email => ravi@example.com
+After ksort: 
+  age => 20
+  email => ravi@example.com
+  grade => A
+  name => Ravi Kumar
+
+========================================

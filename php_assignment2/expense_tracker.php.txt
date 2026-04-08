@@ -1,0 +1,42 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $date = $_POST['date'];
+    $category = $_POST['category'];
+    $amount = $_POST['amount'];
+
+    $entry = "$date|$category|$amount\n";
+    file_put_contents("expenses.txt", $entry, FILE_APPEND);
+}
+
+function getTodayExpenses() {
+    $today = date("Y-m-d");
+    $total = 0;
+
+    if (file_exists("expenses.txt")) {
+        $lines = file("expenses.txt");
+        foreach ($lines as $line) {
+            list($date, $cat, $amt) = explode("|", trim($line));
+            if ($date == $today) {
+                $total += $amt;
+            }
+        }
+    }
+    return $total;
+}
+?>
+
+<form method="post">
+    Date: <input type="date" name="date"><br>
+    Category: <input type="text" name="category"><br>
+    Amount: <input type="number" name="amount"><br>
+    <input type="submit" value="Add Expense">
+</form>
+
+<h3>Today's Total Expense: <?php echo getTodayExpenses(); ?></h3>
+
+<h3>All Expenses:</h3>
+<?php
+if (file_exists("expenses.txt")) {
+    echo nl2br(file_get_contents("expenses.txt"));
+}
+?>

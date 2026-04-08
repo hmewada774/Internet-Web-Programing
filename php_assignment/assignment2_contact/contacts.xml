@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<contacts>
+  <contact>
+    <id>c_sample_001</id>
+    <name>John Doe</name>
+    <email>john@example.com</email>
+    <subject>Inquiry about services</subject>
+    <message>Hi, I would like to know more about your offerings. Please get back to me.</message>
+    <timestamp>2025-06-15 10:32:45</timestamp>
+  </contact>
+</contacts>

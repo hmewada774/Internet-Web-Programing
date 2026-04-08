@@ -1,0 +1,45 @@
+<?php
+$students = [
+    ["name" => "Aman", "marks" => 85, "dob" => "2002-05-10"],
+    ["name" => "Riya", "marks" => 72, "dob" => "2001-08-21"],
+    ["name" => "Karan", "marks" => 90, "dob" => "2003-01-15"],
+    ["name" => "Sneha", "marks" => 65, "dob" => "2002-11-30"],
+    ["name" => "Rahul", "marks" => 78, "dob" => "2000-03-05"]
+];
+
+function averageMarks($students) {
+    $total = 0;
+    foreach ($students as $s) {
+        $total += $s['marks'];
+    }
+    return $total / count($students);
+}
+
+function getGrade($marks) {
+    if ($marks >= 85) return "A";
+    elseif ($marks >= 70) return "B";
+    elseif ($marks >= 50) return "C";
+    else return "F";
+}
+
+function calculateAge($dob) {
+    $birth = new DateTime($dob);
+    $today = new DateTime();
+    return $today->diff($birth)->y;
+}
+
+echo "<h2>Student Records</h2>";
+echo "<table border='1'><tr><th>Name</th><th>Marks</th><th>Grade</th><th>Age</th></tr>";
+
+foreach ($students as $s) {
+    echo "<tr>";
+    echo "<td>{$s['name']}</td>";
+    echo "<td>{$s['marks']}</td>";
+    echo "<td>" . getGrade($s['marks']) . "</td>";
+    echo "<td>" . calculateAge($s['dob']) . "</td>";
+    echo "</tr>";
+}
+
+echo "</table>";
+echo "<br>Average Marks: " . averageMarks($students);
+?>

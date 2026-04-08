@@ -1,0 +1,28 @@
+========================================
+   Lab 2: PHP Functions Implementation
+========================================
+
+--- Factorial ---
+  factorial(0) = 1
+  factorial(1) = 1
+  factorial(5) = 120
+  factorial(7) = 5040
+  factorial(10) = 3628800
+
+--- Prime Number Check ---
+  1 => Not Prime
+  2 => Prime
+  3 => Prime
+  4 => Not Prime
+  13 => Prime
+  17 => Prime
+  20 => Not Prime
+  29 => Prime
+
+--- String Reversal ---
+  reverseString("Hello") = "olleH"
+  reverseString("PHP") = "PHP"
+  reverseString("Bhilai") = "ialihB"
+  reverseString("OpenAI") = "IAnepO"
+
+========================================
